@@ -14,7 +14,7 @@
 let carData = undefined;
 let dinosaurData = undefined;
 let langData = undefined;
-let lang = "fr";
+let lang = "en";
 
 // Starts with the instruction
 let carName = "Click to generate a car name.";
@@ -25,9 +25,9 @@ let carName = "Click to generate a car name.";
 async function preload() {
 
 
-    carData = await loadJSON(`./assets/data/CarData.json`);
+    carData = await loadJSON(`./assets/data/car.json`);
 
-    dinosaurData = preload("./assets/data/dinosaurData.json");
+    dinosaurData = await preload("./assets/data/dinosaurData.json");
 }
 
 /**
@@ -57,6 +57,7 @@ function draw() {
  */
 function mousePressed() {
 
-    carName = random(carData.cars) + " " + random(carData.dinosaurs)
+    carName = " "
+    carName += random(carData.cars);
 
 }
