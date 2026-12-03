@@ -1,0 +1,134 @@
+{
+    "description": "Data containing the dialogue and button text displayed throughout Creaky Floors",
+    "scenes": [
+        {
+            "id": "bedroom",
+            "dialogue": {
+                "one": "you wake up from a bad nightmare, its the\nmiddle of the night and all you can hear\nis the faint hum of the city by your\nwindow. ",
+                "two": "laying in bed half-untucked, the glint of\nyour night-light catches the corner\nof your eye"
+            },
+            "buttons": {
+                "continue": "Continue",
+                "left": "Go to bed",
+                "right": "Stay awake"
+            }
+        },
+        {
+            "id": "bedroomTwo",
+            "dialogue": {
+                "one": "while staring at the ceiling of your\nshadow-cast bedroom, you contemplate your\nlife decisions for an unknown amount of\ntime.",
+                "two": "its hard to sleep most nights. ",
+                "three": "to sleep or not to sleep.."
+            },
+            "buttons": {
+                "continue": "Continue",
+                "left": "Stay still",
+                "right": "Get out of\n    bed"
+            }
+        },
+        {
+            "id": "bedroomThree",
+            "dialogue": {
+                "one": "you stay still, hoping that it would cause\nyou to drift back to bed - its not\nworking.",
+                "two": "you continue to lay, motionless."
+            },
+            "buttons": {
+                "continue": "Continue",
+                "left": "Stay still",
+                "right": "Get out of\n    bed"
+            }
+        },
+        {
+            "id": "bedroomFour",
+            "dialogue": {
+                "one": "you feel the cold breeze of autumn through\nyour cracked window. a shiver runs down\nyour spine.",
+                "two": "you remember you have work tomorrow.."
+            },
+            "buttons": {
+                "continue": "Continue",
+                "left": "Stay still",
+                "right": "Get out of\n    bed"
+            }
+        },
+        {
+            "id": "bedroomFive",
+            "dialogue": {
+                "one": "you choose to continuously get lost in\nthe depths of your untamed mind.",
+                "two": "an unknown amount of time has passed. ",
+                "three": "the voice urging you to go back to sleep\nis no longer audible."
+            },
+            "buttons": {
+                "continue": "Continue",
+                "left": " ",
+                "right": "Get out of\n    bed"
+            }
+        },
+        {
+            "id": "EndingOne",
+            "dialogue": {
+                "one": "after staring at the ceiling for an\nunknown amount of time, your eyes start\nto soften as you are drawn back into the\nvoid of your subconscious.",
+                "two": "you fear of continuing the nightmare\nbut you already forgot what it was\nabout... you fall back asleep."
+            },
+            "buttons": {
+                "continue": "Continue",
+                "restart": "restart",
+                "left": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "Pajama",
+            "dialogue": {
+                "one": "the urge to escape the grasp of your\nunconscious becomes too strong.",
+                "two": "you get out of bed and put on some Pjs.",
+                "three": "even the clothes you wear can be haunting."
+            },
+            "buttons": {
+                "continue": "Continue",
+                "left": "Green Pjs",
+                "middle": "Blue Pjs",
+                "right": "Black Pjs"
+            }
+        },
+        {
+            "id": "CreakyFloorboards",
+            "dialogue": {
+                "green": "you put on your green PJs, it reminds\nyour of how far youve come and the\ngrowth you still have.",
+                "blue": "you put on your blue PJs, you are\nreminded of when things used to be simpler",
+                "black": "you put on your black PJs, you are\nreminded of home",
+                "one": "you tread quietly across the\ncreaky floorboards of your apartment.",
+                "two": "as much as you try to stay silent, you\nfeel as though your movement might've\nbeen disruptive. ",
+                "three": "after using the bathroom, you realize you\nhave no good reason to be awake."
+            },
+            "buttons": {
+                "continue": "Continue"
+            }
+        },
+        {
+            "id": "Couch",
+            "dialogue": {
+                "one": "thinking it will help you fall back to\nsleep, you sit down with the company of\nyour rolling tray.",
+                "two": "you find bud and papers already waiting\nfor you.",
+                "three": "while rolling the joint, your eyes carry\nthe weight of bad decisions.",
+                "four": "after stepping onto your balcony, your\nlighter becomes a beacon in a sea of\ndarkness. ",
+                "five": "you quietly enjoy the smoke.",
+                "six": "the stars silently snooze a lullaby that\nplays peacfully with the moon's glare."
+            },
+            "buttons": {
+                "continue": "Continue"
+            }
+        },
+        {
+            "id": "Balcony",
+            "dialogue": {
+                "one": "you finish smoking and sit for a minute\nlonger, enjoying the\npeaceful night you have awoken to.",
+                "two": "the stars start to twinkle.",
+                "three": "you are reminded of the phrase:\n'you are the universe experiencing itself.'",
+                "four": "after putting out the smoke, you sit for\na minute longer, enjoying the\npeaceful night you have awoken to."
+            },
+            "buttons": {
+                "continue": "Continue",
+            }
+        }
+    ]
+}

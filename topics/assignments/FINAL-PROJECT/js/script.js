@@ -6,10 +6,12 @@
  */
 
 // A global variable to store our data in
-let scenes;
+let sceneJson;
 
+let sceneID;
+let dialogueIndex = 0
 
-
+//photo area
 let photoA = {
 
     x: 300,
@@ -56,7 +58,7 @@ let buttonThree = {
 
 async function preload() {
     // Used in preload, loadJSON will just return the data into our variable
-    sceneJson = await loadJSON("assets/data/dialogue.json")
+    sceneJson = await loadJSON("assets/data/Scenes.json")
     // The await means the program will wait here until the file is loaded
 }
 
@@ -64,6 +66,10 @@ async function setup() {
     // Wait for preload to finish before continuing
     await preload();
 
+    //waits for font to load
+    DTM = await loadFont('./assets/fonts/DTM-Mono.otf');
+
+    //makes a 1000x500px canvas
     createCanvas(1000, 500)
 }
 
@@ -71,21 +77,26 @@ function draw() {
 
     background(0);
 
-    // Get the description in a variable by following the correct path through the tarot object
-    // let description = sceneJson.description;
-
-    // // Display the meaning
-    // push();
-
-    // textAlign(CENTER);
-    // fill(255, 255, 0);
-    // text(description, width / 2, height / 2);
-    // pop();
-
-
     screenObjects();
 
-    //debugging();
+
+
+    // debugging(); leave this commented the things its checking for dont exist 
+}
+
+function test() {
+
+    textFont(DTM)
+    //Get the description in a variable by following the correct path through the tarot object
+    let description = sceneJson.scenes[0].one;
+
+    // Display the meaning
+    push();
+
+    textSize(12)
+    fill(255);
+    text(description, photoA.x + 5, photoA.y + 50);
+    pop();
 
 
 }
@@ -99,21 +110,20 @@ function screenObjects() {
     pop();
 
 
-    onHover(buttonOne, buttonTwo, buttonThree);
 
     makeButton(buttonOne);
     makeButton(buttonTwo);
     makeButton(buttonThree);
     //makeButton(buttonFour);
+    onHover(buttonOne, buttonTwo, buttonThree);
 
 
-
+    test()
 
     //  ifHandler();
 
-
-
 }
+
 
 //takes in a button object with position and size then creates a rectangle
 function makeButton(button) {
@@ -125,10 +135,9 @@ function makeButton(button) {
 
 
 }
-
+//takes in all the buttons on screen and changes the cursor when you are ontop of the button
 function onHover(button, buttonTwo, buttonThree) {
 
-    cursor(ARROW);
 
 
     if (mouseX > button.x && mouseX < button.x + button.w && mouseY > button.y && mouseY < button.y + button.h) {
@@ -144,11 +153,29 @@ function onHover(button, buttonTwo, buttonThree) {
     else if (mouseX > buttonThree.x && mouseX < buttonThree.x + buttonThree.w && mouseY > buttonThree.y && mouseY < buttonThree.y + buttonThree.h) {
         cursor(HAND);
     }
+    else {
+        cursor(ARROW);
+
+    }
 
 
 
 }
 
+function scene(ID) {
+    push();
+
+    textFont(DTM);
+    textSize(15);
+
+
+
+
+
+
+}
+
+//specfic variables get shown on screen to help with fixing problems
 function debugging() {
 
     push();
