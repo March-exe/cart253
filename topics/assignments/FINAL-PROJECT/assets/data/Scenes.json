@@ -91,11 +91,44 @@
             }
         },
         {
+            "id": "GreenPajama",
+            "dialogue": [
+                "you put on your green PJs, it reminds\nyour of how far youve come and the\ngrowth you still have."
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "left": "",
+                "middle": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "BluePajama",
+            "dialogue": [
+                "you put on your blue PJs, you are\nreminded of when things used to be simpler"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "left": "",
+                "middle": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "BlackPajama",
+            "dialogue": [
+                "you put on your black PJs, you are\nreminded of home"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "left": "",
+                "middle": "",
+                "right": ""
+            }
+        },
+        {
             "id": "CreakyFloorboards",
             "dialogue": [
-                "you put on your green PJs, it reminds\nyour of how far youve come and the\ngrowth you still have.",
-                "you put on your blue PJs, you are\nreminded of when things used to be simpler",
-                "you put on your black PJs, you are\nreminded of home",
                 "you tread quietly across the\ncreaky floorboards of your apartment.",
                 "as much as you try to stay silent, you\nfeel as though your movement might've\nbeen disruptive. ",
                 "after using the bathroom, you realize you\nhave no good reason to be awake."

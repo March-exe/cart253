@@ -23,6 +23,12 @@ let reset = false;
 let endingsDone = 0;
 
 
+//variables for which colour of PJ you picked
+let green = false;
+let blue = false;
+let black = false;
+
+
 //photo area
 let photoA = {
 
@@ -130,12 +136,24 @@ function mouseClicked() {
                 sceneIndex += 1
             }
             //increases by 5 and takes you to the pj scene during the second scene - if you click to get out of bed
-            if (sceneIndex == 1 && dialogueIndex == 2) {
+            else if (sceneIndex == 1 && dialogueIndex == 2) {
                 sceneIndex += 5
             }
             //increases by 3 and takes you to the pj scene during the second scene - if you click to get out of bed
-            if (sceneIndex == 2) {
+            else if (sceneIndex == 2) {
                 sceneIndex += 3
+            }
+            else if (sceneIndex == 4) {
+                sceneIndex += 2
+            }
+            else if (sceneIndex == 6) {
+                black = true
+                sceneIndex += 3
+            }
+
+
+            else {
+                sceneIndex++
             }
 
             dialogueIndex = 0
@@ -158,6 +176,32 @@ function mouseClicked() {
                 restart()
             }
         }
+        //this is specifically for the pajama choice, where the next scene happens immediatly after
+        //this will check which choice you made, and according to that, take you to scene index 10
+        else if (nextScene == true) {
+
+            //blue pajamas
+            if (sceneIndex == 6) {
+                blue = true
+                sceneIndex += 2;
+                dialogueIndex = 0;
+            }
+            //continue button on green pjs
+            else if (sceneIndex == 7 && dialogueIndex == 0) {
+                sceneIndex += 3;
+                dialogueIndex = 0;
+            }
+            //continue button on blue pjs
+            else if (sceneIndex == 8 && dialogueIndex == 0) {
+                sceneIndex += 2;
+                dialogueIndex = 0;
+            }
+            //continue button on black pjs
+            else if (sceneIndex == 9 && dialogueIndex == 0) {
+                sceneIndex += 1;
+                dialogueIndex = 0;
+            }
+        }
 
 
 
@@ -176,6 +220,10 @@ function mouseClicked() {
             //trying to figure out a way to make the buttons stop working while keeping the else sceneIndex++
             else if (sceneIndex == 4) {
 
+            }
+            else if (sceneIndex == 6) {
+                green = true
+                sceneIndex += 1
             }
             else {
                 sceneIndex++
@@ -288,9 +336,18 @@ function checker() {
             optionShow = false
             nextScene = false
         }
+        else if (sceneIndex == 7 || sceneIndex == 8 || sceneIndex == 9) {
+
+            continueShow = true
+            optionShow = false
+
+        }
+
 
 
     }
+
+
 
     else {
 
@@ -371,9 +428,10 @@ function debugging() {
 
     text(`show continue: ${continueShow}`, 160, 190)
     text(`show options: ${optionShow}`, 160, 210)
-    // text(`blue:${blueOpen}`, 220, 180)
-    // text(`black:${blackOpen}`, 220, 200)
 
+    text(`blue:${blue}`, 800, 180)
+    text(`black:${black}`, 800, 200)
+    text(`green:${green}`, 800, 220)
     pop();
 
 
