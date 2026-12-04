@@ -8,8 +8,20 @@
 // A global variable to store our data in
 let sceneJson;
 
-let sceneID;
+
+//counts what scene you are in, which dialogue line you are at in the scene, and whether you reached the end of the dialogue to go to the next scene
 let dialogueIndex = 0
+let sceneIndex = 0
+let nextScene = false
+
+//variables for showing the continue and choices buttons
+let optionShow = false
+let continueShow = true
+
+//variables concerning endings and restarting the game after finding an ending
+let reset = false;
+let endingsDone = 0;
+
 
 //photo area
 let photoA = {
@@ -39,6 +51,7 @@ let buttonTwo = {
     h: 50,
 }
 
+//underneath middle button - not in use currently
 let buttonFour = {
 
     x: 450,
@@ -69,39 +82,112 @@ async function setup() {
     //waits for font to load
     DTM = await loadFont('./assets/fonts/DTM-Mono.otf');
 
+
     //makes a 1000x500px canvas
     createCanvas(1000, 500)
+
+
 }
 
 function draw() {
 
-    background(0);
+    background(0, 15, 15);
+
+    console.log(sceneJson.scenes[sceneIndex].dialogue[dialogueIndex]);
+
+    if (reset == true) {
+        push();
+        textFont(DTM);
+        textSize(15);
+
+        fill(255);
+        text(`endings complete: ${endingsDone}/4`, 300, 80)
+        pop();
+
+    }
 
     screenObjects();
 
 
 
-    // debugging(); leave this commented the things its checking for dont exist 
+
+    debugging();
 }
 
-function test() {
+function mouseClicked() {
 
-    textFont(DTM)
-    //Get the description in a variable by following the correct path through the tarot object
-    let description = sceneJson.scenes[0].one;
-
-    // Display the meaning
-    push();
-
-    textSize(12)
-    fill(255);
-    text(description, photoA.x + 5, photoA.y + 50);
-    pop();
+    //when continue is clicked, advanced dialogue index.
+    //when an option is clicked, advance to the cooresponding scene
 
 
+    //buttons
+    //left
+    if (mouseX > buttonOne.x && mouseX < buttonOne.x + buttonOne.w && mouseY > buttonOne.y && mouseY < buttonOne.y + buttonOne.h) {
+
+        if (nextScene == true) {
+            //increases by 1 during the first scene
+            if (sceneIndex == 0) {
+                sceneIndex += 1
+            }
+            //increases by 5 and takes you to the pj scene during the second scene - if you click to get out of bed
+            if (sceneIndex == 1 && dialogueIndex == 2) {
+                sceneIndex += 5
+            }
+            //increases by 3 and takes you to the pj scene during the second scene - if you click to get out of bed
+            if (sceneIndex == 2) {
+                sceneIndex += 3
+            }
+
+            dialogueIndex = 0
+        }
+
+    }
+
+    //middle - continue
+    if (mouseX > buttonTwo.x && mouseX < buttonTwo.x + buttonTwo.w && mouseY > buttonTwo.y && mouseY < buttonTwo.y + buttonTwo.h) {
+
+        if (nextScene == false) {
+
+
+            if (continueShow == true) {
+                dialogueIndex++
+            }
+
+            if (sceneIndex == 5 && dialogueIndex == 2) {
+
+                restart()
+            }
+        }
+
+
+
+    }
+
+    //right
+    if (mouseX > buttonThree.x && mouseX < buttonThree.x + buttonThree.w && mouseY > buttonThree.y && mouseY < buttonThree.y + buttonThree.h) {
+
+        //next scene becomes true when the dialogue end has been reached, allowing you to move to the next scene
+        if (nextScene == true) {
+
+
+            if (sceneIndex == 0) {
+                sceneIndex += 5
+            }
+            //trying to figure out a way to make the buttons stop working while keeping the else sceneIndex++
+            else if (sceneIndex == 4) {
+
+            }
+            else {
+                sceneIndex++
+            }
+
+        }
+
+        dialogueIndex = 0
+    }
 }
 
-
+//displays the grey boxes on screen
 function screenObjects() {
 
     push();
@@ -117,10 +203,11 @@ function screenObjects() {
     //makeButton(buttonFour);
     onHover(buttonOne, buttonTwo, buttonThree);
 
+    buttonLabel();
 
-    test()
 
-    //  ifHandler();
+    scene();
+
 
 }
 
@@ -162,34 +249,132 @@ function onHover(button, buttonTwo, buttonThree) {
 
 }
 
-function scene(ID) {
-    push();
+function scene() {
 
-    textFont(DTM);
-    textSize(15);
+    textFont(DTM)
+    textSize(12)
+    fill(255);
+
+    text(sceneJson.scenes[sceneIndex].dialogue[dialogueIndex], photoA.x + 5, photoA.y + 20);
 
 
 
 
+    // sceneJson.scenes	- The emtire scenes array
+    // sceneJson.scenes[0] - The first scene with all the elements
+    // sceneJson.scenes[0].id - That scene's ID
+    // sceneJson.scenes[0].dialogue	- Its dialogue array
+    // sceneJson.scenes[0].dialogue[0] - Its first dialogue line
+    // sceneJson.scenes[0].buttons.left - Its left button label
+
+}
+
+function checker() {
+
+    if (dialogueIndex == sceneJson.scenes[sceneIndex].dialogue.length - 1) {
+
+        continueShow = false
+        optionShow = true
+        nextScene = true
+        // pajama scene requires an additional button option that isnt continue
+        if (sceneIndex == 6) {
+
+            continueShow = true
+        }
+        //index 5 is the first ending. i show continue for the reset button, hide the other labels and no new scene will occur
+        else if (sceneIndex == 5) {
+
+            continueShow = true
+            optionShow = false
+            nextScene = false
+        }
+
+
+    }
+
+    else {
+
+        continueShow = true
+        optionShow = false
+        nextScene = false
+    }
 
 
 }
+
+function buttonLabel() {
+
+    checker()
+
+    push();
+    textFont(DTM)
+    textSize(12)
+    fill(255);
+
+    //continue button
+    if (continueShow == true) {
+
+        //if its the pajama scene and you finished the dialogue, then "blue pj" will appear instead of a continue 
+        if (sceneIndex == 6 && dialogueIndex == 2) {
+
+            text(sceneJson.scenes[sceneIndex].buttons.middle, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+        //if its the endingOne scene and you finished the dialogue, then "restart" will appear instead of a continue 
+
+        else if (sceneIndex == 5 && dialogueIndex == 1) {
+
+            text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+        else {
+            text(sceneJson.scenes[sceneIndex].buttons.continue, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+    }
+
+    //right button
+    if (optionShow == true) {
+        text(sceneJson.scenes[sceneIndex].buttons.right, buttonOne.x + 16, buttonOne.y + 25)
+    }
+
+    //left button
+    if (optionShow == true) {
+        text(sceneJson.scenes[sceneIndex].buttons.left, buttonThree.x + 18, buttonThree.y + 30)
+    }
+    pop();
+}
+
+function restart() {
+
+    reset = true;
+    endingsDone += 1;
+    sceneIndex = 0;
+    dialogueIndex = 0;
+    nextScene = false;
+    optionShow = false;
+
+
+
+    // draw();
+
+}
+
 
 //specfic variables get shown on screen to help with fixing problems
 function debugging() {
 
     push();
     fill(255);
-    //text(`mX:${mouseX}`, 350, 80)
-    //text(`mY:${mouseY}`, 350, 50)
-    text(`Doption:${dialogueOption}`, 220, 100)
-    text(`ContU?:${continu}`, 220, 120)
-    text(`ConGate:${continuGate}`, 220, 140)
+    text(`dialogue index: ${dialogueIndex}`, 160, 110)
+    text(`scene index: ${sceneIndex}`, 160, 130)
+    text(`next scene: ${nextScene}`, 160, 150)
 
-    text(`green:${greenOpen}`, 220, 160)
-    text(`blue:${blueOpen}`, 220, 180)
-    text(`black:${blackOpen}`, 220, 200)
+    text(`# of D lines: ${sceneJson.scenes[sceneIndex].dialogue.length}`, 160, 170)
+
+    text(`show continue: ${continueShow}`, 160, 190)
+    text(`show options: ${optionShow}`, 160, 210)
+    // text(`blue:${blueOpen}`, 220, 180)
+    // text(`black:${blackOpen}`, 220, 200)
 
     pop();
+
 
 }
