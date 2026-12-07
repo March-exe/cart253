@@ -150,6 +150,12 @@ function mouseClicked() {
                 black = true
                 sceneIndex += 3
             }
+            else if (sceneIndex == 10) {
+                sceneIndex += 2
+            }
+            else if (sceneIndex == 12) {
+                sceneIndex += 1
+            }
 
 
             else {
@@ -172,6 +178,10 @@ function mouseClicked() {
             }
 
             if (sceneIndex == 5 && dialogueIndex == 2) {
+
+                restart()
+            }
+            else if (sceneIndex == 11 && dialogueIndex == 2) {
 
                 restart()
             }
@@ -201,6 +211,7 @@ function mouseClicked() {
                 sceneIndex += 1;
                 dialogueIndex = 0;
             }
+
         }
 
 
@@ -225,9 +236,13 @@ function mouseClicked() {
                 green = true
                 sceneIndex += 1
             }
+            else if (sceneIndex == 12) {
+                sceneIndex -= 1
+            }
             else {
                 sceneIndex++
             }
+
 
         }
 
@@ -303,6 +318,7 @@ function scene() {
     textSize(12)
     fill(255);
 
+    //displays the dialogue text from the json file. changes based on the dialogue index which is controlled via the click of the user, but locked based on if the dialogue tree is finished or not
     text(sceneJson.scenes[sceneIndex].dialogue[dialogueIndex], photoA.x + 5, photoA.y + 20);
 
 
@@ -317,8 +333,10 @@ function scene() {
 
 }
 
+//checks for any special resquest for the button labels. if something needs to hidden or shown, the checker will handle that
 function checker() {
 
+    //checks for when you reach the end of the dialogue tree then will make the continue button false and allow for options to be shown and progression to the next scene will be made
     if (dialogueIndex == sceneJson.scenes[sceneIndex].dialogue.length - 1) {
 
         continueShow = false
@@ -336,32 +354,33 @@ function checker() {
             optionShow = false
             nextScene = false
         }
+        //if its scene index 7, 8 or 9, then continueshow is true and option show is false, making continue the only option after selection a PJ colour
         else if (sceneIndex == 7 || sceneIndex == 8 || sceneIndex == 9) {
 
             continueShow = true
             optionShow = false
 
         }
+        //index 11 is the Second ending. i show continue for the reset button, hide the other labels and no new scene will occur
+        else if (sceneIndex == 11) {
 
-
-
+            continueShow = true
+            optionShow = false
+            nextScene = false
+        }
     }
-
-
-
     else {
 
         continueShow = true
         optionShow = false
         nextScene = false
     }
-
-
 }
+
 
 function buttonLabel() {
 
-    checker()
+    checker();
 
     push();
     textFont(DTM)
@@ -382,6 +401,12 @@ function buttonLabel() {
 
             text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
         }
+        //shows the restart button when you have reached ending 2
+        else if (sceneIndex == 11 && dialogueIndex == 1) {
+
+            text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+        //displays continue if there is not special exception
         else {
             text(sceneJson.scenes[sceneIndex].buttons.continue, buttonTwo.x + 18, buttonTwo.y + 30)
         }
@@ -399,6 +424,7 @@ function buttonLabel() {
     pop();
 }
 
+//resets variables to the start of the game. activates a variables that shows you the ending completed
 function restart() {
 
     reset = true;

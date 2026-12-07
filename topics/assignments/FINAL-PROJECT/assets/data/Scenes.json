@@ -134,33 +134,136 @@
                 "after using the bathroom, you realize you\nhave no good reason to be awake."
             ],
             "buttons": {
-                "continue": "Continue"
+                "continue": "Continue",
+                "left": "go to bed",
+                "middle": "",
+                "right": "stay up"
             }
         },
         {
-            "id": "Couch",
+            "id": "EndingTwo",
             "dialogue": [
-                "thinking it will help you fall back to\nsleep, you sit down with the company of\nyour rolling tray.",
+                "with just enough will-power, you crawl back into\nthe soft embrace of your still warm bedsheets",
+                "laying there, the stars offer you company as\nyou drift back into your slumber"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "restart": "restart",
+                "left": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "the cat",
+            "dialogue": [
+                "with nothing better to do, you sit down.",
+                "in the blink of your eyes, a strange cat appears\nbefore you",
+                "its amber eyes quietly study your appearance",
+                "within a moment, it jumps onto your lap and starts\nto purr",
+                "its vibrations warm the soul"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "left": "go to bed",
+                "middle": "",
+                "right": "vice"
+            }
+        },
+        {
+            "id": "vice",
+            "dialogue": [
+                "thinking it will help you fall back to\nsleep, you gather the company of\nyour rolling tray.",
                 "you find bud and papers already waiting\nfor you.",
-                "while rolling the joint, your eyes carry\nthe weight of bad decisions.",
-                "after stepping onto your balcony, your\nlighter becomes a beacon in a sea of\ndarkness. ",
-                "you quietly enjoy the smoke.",
+                "your eyes carry\nthe weight of many sleepless nights.",
+                "after stepping outside, your\nlighter becomes a beacon in a sea of\ndarkness. ",
+                "you quietly enjoy the heavy clouds of grey\nthat enter your battered lungs",
                 "the stars silently snooze a lullaby that\nplays peacfully with the moon's glare."
             ],
             "buttons": {
-                "continue": "Continue"
+                "continue": "Continue",
+                "left": "stay",
+                "middle": "",
+                "right": "go inside"
             }
         },
         {
-            "id": "Balcony",
+            "id": "Balcony - stay",
             "dialogue": [
-                "you finish smoking and sit for a minute\nlonger, enjoying the\npeaceful night you have awoken to.",
+                "you sit for a minute longer, enjoying the\npeaceful night you have awoken to.",
                 "the stars start to twinkle.",
-                "you are reminded of the phrase:\n'you are the universe experiencing itself.'",
-                "after putting out the smoke, you sit for\na minute longer, enjoying the\npeaceful night you have awoken to."
+                "as you stare up at the cosmos,\nthe world starts to blur into nothingness.",
+                "the graceful dance of the radiant star dust becomes\nmesmerizing",
+                "This brief moment takes you away from the mortal plane"
             ],
             "buttons": {
-                "continue": "Continue"
+                "continue": "Continue",
+                "left": "stay",
+                "middle": "",
+                "right": "go inside"
+            }
+        },
+        {
+            "id": "go inside",
+            "dialogue": [
+                "the strange cat watches you come back inside",
+                "its tail begins to claim the space around you",
+                "you are satisfied with the time spent observing this endless night",
+                "",
+                ""
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "left": "",
+                "middle": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "stay - ending 5",
+            "dialogue": [
+                "you stay prancing amongst the stars",
+                "your swollen eye glisten",
+                "the moon welcomes you with open arms",
+                "she reminds you that this night will not last forever",
+                "enjoy the moment while it lasts"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "left": "",
+                "middle": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "waking ending three",
+            "dialogue": [
+                "upon your tired eyes, the morning sun greets you with his warmth",
+                "you have awoken to the dawn of a new day",
+                "The showers of light fuel you for your journey ahead",
+                "fear not of another night"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "restart": "restart",
+                "left": "",
+                "middle": "",
+                "right": ""
+            }
+        },
+        {
+            "id": "waking ending four",
+            "dialogue": [
+                "upon your tired eyes, the morning sun beats you down with his shine",
+                "you have frightfully awoken to the dawn of a new day",
+                "the falling leaves of autumn remind you of the passage of time",
+                "the moon will rise once more"
+            ],
+            "buttons": {
+                "continue": "Continue",
+                "restart": "restart",
+                "left": "",
+                "middle": "",
+                "right": ""
             }
         }
     ]
