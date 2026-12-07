@@ -7,6 +7,7 @@
 
 // A global variable to store our data in
 let sceneJson;
+let song;
 
 
 //counts what scene you are in, which dialogue line you are at in the scene, and whether you reached the end of the dialogue to go to the next scene
@@ -75,6 +76,12 @@ let buttonThree = {
     h: 50,
 }
 
+let timer;
+let clickSound
+let timerPassed = false
+
+
+
 async function preload() {
     // Used in preload, loadJSON will just return the data into our variable
     sceneJson = await loadJSON("assets/data/Scenes.json")
@@ -88,12 +95,32 @@ async function setup() {
     //waits for font to load
     DTM = await loadFont('./assets/fonts/DTM-Mono.otf');
 
+    song = await loadSound('./assets/sounds/atwt.wav');
+
+    clickSound = await loadSound('./assets/sounds/click.wav');
+
+    restartSound = await loadSound('./assets/sounds/restart.wav')
+
 
     //makes a 1000x500px canvas
     createCanvas(1000, 500)
 
+    timer = setTimeout(music, 60000);
+
 
 }
+function music() {
+
+    if (timerPassed == false) {
+
+    }
+
+}
+
+
+
+
+
 
 function draw() {
 
@@ -107,7 +134,7 @@ function draw() {
         textSize(15);
 
         fill(255);
-        text(`endings complete: ${endingsDone}/4`, 300, 80)
+        text(`endings complete: ${endingsDone}/5`, 300, 80)
         pop();
 
     }
@@ -130,10 +157,12 @@ function mouseClicked() {
     //left
     if (mouseX > buttonOne.x && mouseX < buttonOne.x + buttonOne.w && mouseY > buttonOne.y && mouseY < buttonOne.y + buttonOne.h) {
 
+        clickSound.play();
         if (nextScene == true) {
             //increases by 1 during the first scene
             if (sceneIndex == 0) {
                 sceneIndex += 1
+
             }
             //increases by 5 and takes you to the pj scene during the second scene - if you click to get out of bed
             else if (sceneIndex == 1 && dialogueIndex == 2) {
@@ -156,6 +185,10 @@ function mouseClicked() {
             else if (sceneIndex == 12) {
                 sceneIndex += 1
             }
+            //vice -> go inside
+            else if (sceneIndex == 13) {
+                sceneIndex += 2
+            }
 
 
             else {
@@ -169,7 +202,7 @@ function mouseClicked() {
 
     //middle - continue
     if (mouseX > buttonTwo.x && mouseX < buttonTwo.x + buttonTwo.w && mouseY > buttonTwo.y && mouseY < buttonTwo.y + buttonTwo.h) {
-
+        clickSound.play();
         if (nextScene == false) {
 
 
@@ -177,11 +210,33 @@ function mouseClicked() {
                 dialogueIndex++
             }
 
+            if (sceneIndex == 0) {
+                song.stop();
+                timerPassed = true
+            }
+
             if (sceneIndex == 5 && dialogueIndex == 2) {
 
                 restart()
             }
             else if (sceneIndex == 11 && dialogueIndex == 2) {
+
+                restart()
+            }
+            else if (sceneIndex == 16 && dialogueIndex == 4) {
+
+                restart()
+            }
+            else if (sceneIndex == 15 && dialogueIndex == 6) {
+
+                sceneIndex += 2
+                dialogueIndex = 0
+            }
+            else if (sceneIndex == 18 && dialogueIndex == 4) {
+
+                restart()
+            }
+            else if (sceneIndex == 17 && dialogueIndex == 4) {
 
                 restart()
             }
@@ -211,6 +266,17 @@ function mouseClicked() {
                 sceneIndex += 1;
                 dialogueIndex = 0;
             }
+            else if (sceneIndex == 15 && dialogueIndex == 5) {
+                if (endingsDone == 0) {
+                    sceneIndex += 3
+                    dialogueIndex = 0
+                }
+                else if (endingsDone > 0) {
+                    sceneIndex += 2
+                    dialogueIndex = 0
+                }
+            }
+
 
         }
 
@@ -220,7 +286,7 @@ function mouseClicked() {
 
     //right
     if (mouseX > buttonThree.x && mouseX < buttonThree.x + buttonThree.w && mouseY > buttonThree.y && mouseY < buttonThree.y + buttonThree.h) {
-
+        clickSound.play();
         //next scene becomes true when the dialogue end has been reached, allowing you to move to the next scene
         if (nextScene == true) {
 
@@ -238,6 +304,9 @@ function mouseClicked() {
             }
             else if (sceneIndex == 12) {
                 sceneIndex -= 1
+            }
+            else if (sceneIndex == 14) {
+                sceneIndex += 2
             }
             else {
                 sceneIndex++
@@ -361,8 +430,34 @@ function checker() {
             optionShow = false
 
         }
-        //index 11 is the Second ending. i show continue for the reset button, hide the other labels and no new scene will occur
+        //index 11  is the Second ending. i show continue for the reset button, hide the other labels and no new scene will occur
         else if (sceneIndex == 11) {
+
+            continueShow = true
+            optionShow = false
+            nextScene = false
+        }
+        //index 11 is the 5th ending. i show continue for the reset button, hide the other labels and no new scene will occur
+        else if (sceneIndex == 11) {
+
+            continueShow = true
+            optionShow = false
+            nextScene = false
+        }
+        //index 15 is the 5th ending. i show continue for the reset button, hide the other labels and no new scene will occur
+        else if (sceneIndex == 15) {
+
+            continueShow = true
+            optionShow = false
+            nextScene = true
+        }
+        else if (sceneIndex == 17) {
+
+            continueShow = true
+            optionShow = false
+            nextScene = false
+        }
+        else if (sceneIndex == 18) {
 
             continueShow = true
             optionShow = false
@@ -406,7 +501,19 @@ function buttonLabel() {
 
             text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
         }
-        //displays continue if there is not special exception
+        else if (sceneIndex == 16 && dialogueIndex == 4) {
+
+            text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+        else if (sceneIndex == 17 && dialogueIndex == 3) {
+
+            text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+        else if (sceneIndex == 18 && dialogueIndex == 3) {
+
+            text(sceneJson.scenes[sceneIndex].buttons.restart, buttonTwo.x + 18, buttonTwo.y + 30)
+        }
+        //displays continue if theres no special exception ^
         else {
             text(sceneJson.scenes[sceneIndex].buttons.continue, buttonTwo.x + 18, buttonTwo.y + 30)
         }
@@ -426,6 +533,8 @@ function buttonLabel() {
 
 //resets variables to the start of the game. activates a variables that shows you the ending completed
 function restart() {
+
+    restartSound.play();
 
     reset = true;
     endingsDone += 1;
@@ -458,6 +567,7 @@ function debugging() {
     text(`blue:${blue}`, 800, 180)
     text(`black:${black}`, 800, 200)
     text(`green:${green}`, 800, 220)
+    text(`woken up:${timerPassed}`, 800, 240)
     pop();
 
 

@@ -2,10 +2,10 @@
     "description": "Data containing the dialogue and button text displayed throughout Creaky Floors",
     "scenes": [
         {
-            "id": "bedroom",
+            "id": "#0 bedroom",
             "dialogue": [
-                "you wake up from a bad nightmare, its the\nmiddle of the night and all you can hear\nis the faint hum of the city by your\nwindow. ",
-                "laying in bed half-untucked, the glint of\nyour night-light catches the corner\nof your eye"
+                "you wake up from a bad nightmare, its the middle\nof the night and all you can hear is the faint\nhum of the city by your window. ",
+                "laying in bed half-untucked, the glint of your\nnight-light catches the corner of your eye"
             ],
             "buttons": {
                 "continue": "Continue",
@@ -14,9 +14,9 @@
             }
         },
         {
-            "id": "bedroomTwo",
+            "id": "#1bedroomTwo",
             "dialogue": [
-                "while staring at the ceiling of your\nshadow-cast bedroom, you contemplate your\nlife decisions for an unknown amount of\ntime.",
+                "while staring at the ceiling of your shadow-cast\nbedroom, you contemplate your life decisions\nfor an unknown amount of time.",
                 "its hard to sleep most nights. ",
                 "to sleep or not to sleep.."
             ],
@@ -27,9 +27,9 @@
             }
         },
         {
-            "id": "bedroomThree",
+            "id": "#2 bedroomThree",
             "dialogue": [
-                "you stay still, hoping that it would cause\nyou to drift back to bed - its not\nworking.",
+                "you stay still, hoping that it would cause you to\ndrift back to bed - its not working.",
                 "you continue to lay, motionless."
             ],
             "buttons": {
@@ -39,9 +39,9 @@
             }
         },
         {
-            "id": "bedroomFour",
+            "id": "#3 bedroomFour",
             "dialogue": [
-                "you feel the cold breeze of autumn through\nyour cracked window. a shiver runs down\nyour spine.",
+                "you feel the cold breeze of autumn through your\ncracked window. a shiver runs down your spine.",
                 "you remember you have work tomorrow.."
             ],
             "buttons": {
@@ -51,9 +51,9 @@
             }
         },
         {
-            "id": "bedroomFive",
+            "id": "#4 bedroomFive",
             "dialogue": [
-                "you choose to continuously get lost in\nthe depths of your untamed mind.",
+                "you choose to continuously get lost in the depths\nof your untamed mind.",
                 "an unknown amount of time has passed. ",
                 "the voice urging you to go back to sleep\nis no longer audible."
             ],
@@ -64,10 +64,10 @@
             }
         },
         {
-            "id": "EndingOne",
+            "id": "#5 EndingOne",
             "dialogue": [
-                "after staring at the ceiling for an\nunknown amount of time, your eyes start\nto soften as you are drawn back into the\nvoid of your subconscious.",
-                "you fear of continuing the nightmare\nbut you already forgot what it was\nabout... you fall back asleep."
+                "after staring at the ceiling for an unknown amount\nof time, your eyes start to soften as you are drawn\nback into the void of your subconscious.",
+                "you fear of continuing the nightmare but you already\nforgot what it was about... you fall back asleep."
             ],
             "buttons": {
                 "continue": "Continue",
@@ -77,9 +77,9 @@
             }
         },
         {
-            "id": "Pajama",
+            "id": "#6 Pajama",
             "dialogue": [
-                "the urge to escape the grasp of your\nunconscious becomes too strong.",
+                "the urge to escape the grasp of your unconscious\nbecomes too strong.",
                 "you get out of bed and put on some Pjs.",
                 "even the clothes you wear can be haunting."
             ],
@@ -91,7 +91,7 @@
             }
         },
         {
-            "id": "GreenPajama",
+            "id": "#7 GreenPajama",
             "dialogue": [
                 "you put on your green PJs, it reminds\nyour of how far youve come and the\ngrowth you still have."
             ],
@@ -103,9 +103,9 @@
             }
         },
         {
-            "id": "BluePajama",
+            "id": "#8 BluePajama",
             "dialogue": [
-                "you put on your blue PJs, you are\nreminded of when things used to be simpler"
+                "you put on your blue PJs, you are reminded of when\nthings used to be simpler"
             ],
             "buttons": {
                 "continue": "Continue",
@@ -115,9 +115,9 @@
             }
         },
         {
-            "id": "BlackPajama",
+            "id": "#9 BlackPajama",
             "dialogue": [
-                "you put on your black PJs, you are\nreminded of home"
+                "you put on your black PJs, you are reminded of\nhome"
             ],
             "buttons": {
                 "continue": "Continue",
@@ -127,11 +127,11 @@
             }
         },
         {
-            "id": "CreakyFloorboards",
+            "id": "#10 CreakyFloorboards",
             "dialogue": [
-                "you tread quietly across the\ncreaky floorboards of your apartment.",
-                "as much as you try to stay silent, you\nfeel as though your movement might've\nbeen disruptive. ",
-                "after using the bathroom, you realize you\nhave no good reason to be awake."
+                "you tread quietly across the creaky floorboards\nof your humble abode.",
+                "as much as you try to stay silent, you feel as\nthough your movement might've been disruptive. ",
+                "after using the bathroom, you realize you have no\ngood reason to be awake."
             ],
             "buttons": {
                 "continue": "Continue",
@@ -141,7 +141,7 @@
             }
         },
         {
-            "id": "EndingTwo",
+            "id": "#11 EndingTwo",
             "dialogue": [
                 "with just enough will-power, you crawl back into\nthe soft embrace of your still warm bedsheets",
                 "laying there, the stars offer you company as\nyou drift back into your slumber"
@@ -154,10 +154,10 @@
             }
         },
         {
-            "id": "the cat",
+            "id": "#12 the cat",
             "dialogue": [
                 "with nothing better to do, you sit down.",
-                "in the blink of your eyes, a strange cat appears\nbefore you",
+                "during an unrecallable moment, a strange cat now\nstands before you",
                 "its amber eyes quietly study your appearance",
                 "within a moment, it jumps onto your lap and starts\nto purr",
                 "its vibrations warm the soul"
@@ -170,11 +170,11 @@
             }
         },
         {
-            "id": "vice",
+            "id": "#13 vice",
             "dialogue": [
                 "thinking it will help you fall back to\nsleep, you gather the company of\nyour rolling tray.",
                 "you find bud and papers already waiting\nfor you.",
-                "your eyes carry\nthe weight of many sleepless nights.",
+                "your eyes carry the weight of many sleepless\nnights.",
                 "after stepping outside, your\nlighter becomes a beacon in a sea of\ndarkness. ",
                 "you quietly enjoy the heavy clouds of grey\nthat enter your battered lungs",
                 "the stars silently snooze a lullaby that\nplays peacfully with the moon's glare."
@@ -187,13 +187,13 @@
             }
         },
         {
-            "id": "Balcony - stay",
+            "id": "#14 Balcony",
             "dialogue": [
                 "you sit for a minute longer, enjoying the\npeaceful night you have awoken to.",
                 "the stars start to twinkle.",
                 "as you stare up at the cosmos,\nthe world starts to blur into nothingness.",
-                "the graceful dance of the radiant star dust becomes\nmesmerizing",
-                "This brief moment takes you away from the mortal plane"
+                "the graceful dance of radiant star-dust becomes\nmesmerizing",
+                "This brief moment takes you away from this mortal\nplane"
             ],
             "buttons": {
                 "continue": "Continue",
@@ -203,23 +203,24 @@
             }
         },
         {
-            "id": "go inside",
+            "id": "#15 go inside",
             "dialogue": [
                 "the strange cat watches you come back inside",
                 "its tail begins to claim the space around you",
-                "you are satisfied with the time spent observing this endless night",
-                "",
-                ""
+                "nothin' like a little company",
+                "you are filled with satisfaction",
+                "a heavy blanket of exhaustion beings to set in",
+                "you are guided back to bed by your feline friend"
             ],
             "buttons": {
-                "continue": "Continue",
+                "continue": "continue",
                 "left": "",
                 "middle": "",
                 "right": ""
             }
         },
         {
-            "id": "stay - ending 5",
+            "id": "#16 stay - ending 5",
             "dialogue": [
                 "you stay prancing amongst the stars",
                 "your swollen eye glisten",
@@ -229,13 +230,14 @@
             ],
             "buttons": {
                 "continue": "Continue",
+                "restart": "Continue",
                 "left": "",
                 "middle": "",
                 "right": ""
             }
         },
         {
-            "id": "waking ending three",
+            "id": "#17 waking ending three - good?",
             "dialogue": [
                 "upon your tired eyes, the morning sun greets you with his warmth",
                 "you have awoken to the dawn of a new day",
@@ -251,7 +253,7 @@
             }
         },
         {
-            "id": "waking ending four",
+            "id": "#18 waking ending four -bad?",
             "dialogue": [
                 "upon your tired eyes, the morning sun beats you down with his shine",
                 "you have frightfully awoken to the dawn of a new day",
