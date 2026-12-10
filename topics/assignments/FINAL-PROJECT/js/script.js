@@ -101,6 +101,9 @@ async function setup() {
 
     restartSound = await loadSound('./assets/sounds/restart.wav')
 
+    cityNoise = await loadSound('./assets/sounds/citysound.mp3')
+    cityNoise.start();
+
 
     //makes a 1000x500px canvas
     createCanvas(1000, 500)
@@ -144,7 +147,7 @@ function draw() {
 
 
 
-    debugging();
+    //debugging();
 }
 
 function mouseClicked() {
@@ -211,7 +214,7 @@ function mouseClicked() {
             }
 
             if (sceneIndex == 0) {
-                song.stop();
+                cityNoise.stop();
                 timerPassed = true
             }
 

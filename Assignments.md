@@ -37,3 +37,6 @@ This is the main assignmnets page where you can select any and all challenges or
 - [Function Prototypes](/topics/assignments/Prototypes/function-prototypes/function-prototypes.md)
 
 - [Array Prototypes](/topics/assignments/Prototypes/array-prototypes/array-prototypes.md)
+
+
+- [Final Project](/topics/assignments//FINAL-PROJECT/index.html)
