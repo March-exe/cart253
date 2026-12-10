@@ -239,7 +239,7 @@
         {
             "id": "#17 waking ending three - good?",
             "dialogue": [
-                "upon your tired eyes, the morning sun greets you with his warmth",
+                "upon your tired eyes, the morning sun greets you with\nhis warmth",
                 "you have awoken to the dawn of a new day",
                 "The showers of light fuel you for your journey ahead",
                 "fear not of another night"
@@ -255,9 +255,9 @@
         {
             "id": "#18 waking ending four -bad?",
             "dialogue": [
-                "upon your tired eyes, the morning sun beats you down with his shine",
+                "upon your tired eyes, the morning sun beats you down\nwith his shine",
                 "you have frightfully awoken to the dawn of a new day",
-                "the falling leaves of autumn remind you of the passage of time",
+                "the falling leaves of autumn remind you of the passage\nof time",
                 "the moon will rise once more"
             ],
             "buttons": {
