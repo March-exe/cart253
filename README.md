@@ -1,5 +1,4 @@
-[Home](./README.md) / [Assignments](Assignments.md) / [Reflective Journal](journal.md) / [Final Project](/topics/assignments/FINAL-PROJECT/index.html)
-
+[Home](./README.md) / [Assignments](Assignments.md) / [Reflective Journal](journal.md) / [Final Project](/topics/assignments/FINAL-PROJECT/final.md)
 # Cart253 - Creative Computation 1
 This is March-exe's repository for cart253 assignments and any related work
 
